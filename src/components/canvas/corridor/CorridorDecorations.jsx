@@ -132,6 +132,21 @@ const InspectableFrame = ({ frame, wallX, frameTexture, framePaintedTexture, CAB
         };
     }, [isInspected, setCameraOverride]);
 
+    // ESC exits the fullscreen picture inspect — the only built-in exit is
+    // clicking the picture again, which nothing on screen tells you about
+    useEffect(() => {
+        if (!isInspected) return;
+        const handleKey = (e) => {
+            if (e.key !== 'Escape') return;
+            setIsInspected(false);
+            if (setCameraOverride) setCameraOverride(false);
+            window.dispatchEvent(new CustomEvent('inspectChange', { detail: false }));
+            setIsHovered(false);
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+    }, [isInspected, setCameraOverride]);
+
     useEffect(() => {
         if (isHovered && !isMobile) document.body.style.cursor = 'pointer';
         else document.body.style.cursor = 'auto';

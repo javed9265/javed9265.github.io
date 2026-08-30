@@ -107,7 +107,8 @@ const DoorSection = ({
         isTeleporting,
         isFastTeleport,
         signalRoomReady,
-        teleportPhase // We need this to delay reset until curtain is closed
+        teleportPhase, // We need this to delay reset until curtain is closed
+        overlayContent // When a detail panel is open, ESC must close the panel — not exit the room
     } = useScene();
 
     const { unlockAchievement } = useAchievements();
@@ -730,17 +731,26 @@ const DoorSection = ({
         });
     }, [isInsideRoom, isAnimating, camera, setCameraOverride, contextExitRoom]);
 
-    // ESC key listener for exiting room
+    // Gallery card flipped open? (dispatched by GalleryRoom, same pattern as inspectChange)
+    const [isCardInspecting, setIsCardInspecting] = useState(false);
+    useEffect(() => {
+        const handleCardChange = (e) => setIsCardInspecting(e.detail);
+        window.addEventListener('galleryCardChange', handleCardChange);
+        return () => window.removeEventListener('galleryCardChange', handleCardChange);
+    }, []);
+
+    // ESC key listener for exiting room — only when nothing else is on top:
+    // an open detail panel or a flipped project card consumes ESC first
     useEffect(() => {
         const handleKeyDown = (e) => {
-            if (e.key === 'Escape' && isInsideRoom && !isAnimating) {
+            if (e.key === 'Escape' && isInsideRoom && !isAnimating && !overlayContent && !isCardInspecting) {
                 exitRoom();
             }
         };
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isInsideRoom, isAnimating, exitRoom]);
+    }, [isInsideRoom, isAnimating, exitRoom, overlayContent, isCardInspecting]);
 
     // Listen for exit request from UI back button
     useEffect(() => {

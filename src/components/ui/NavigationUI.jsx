@@ -220,6 +220,13 @@ const NavigationUI = () => {
             {/* Global Achievement Popup */}
             <AchievementPopup />
 
+            {/* Inspect hint — shown while a corridor picture fills the screen (all other UI is hidden) */}
+            {isUIHidden && (
+                <div className="inspect-hint" role="status">
+                    Click the picture again or press <strong>ESC</strong> to go back
+                </div>
+            )}
+
             {/* Back Button - Only visible in rooms, hides up when clicked */}
             {hasEntered && isInRoom && (
                 <button

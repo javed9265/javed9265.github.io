@@ -193,6 +193,17 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
         el.scrollTop = ratio * (scrollHeight - clientHeight);
     }, []);
 
+    // Close on Escape so the visitor is never stuck — the overlay blocks
+    // room scrolling while open, so there must always be an obvious way out.
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleKey = (e) => {
+            if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+    }, [isOpen, onClose]);
+
     const handleBackdropClick = (e) => {
         // Only close if clicking the wrapper itself (which acts as backdrop here)
         // OR the backdrop-layer (if we could attach handler there directly, but wrapper covers it)
@@ -399,10 +410,12 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                             onClick={onClose}
                             className="studio-close-btn"
                             aria-label="Close"
+                            title="Close (Esc) — or click outside this card"
                         >
                             <svg viewBox="0 0 24 24">
                                 <path d="M18 6L6 18M6 6l12 12" />
                             </svg>
+                            <span className="studio-close-label">ESC</span>
                         </button>
                     </div>
 

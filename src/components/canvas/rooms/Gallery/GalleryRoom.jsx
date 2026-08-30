@@ -1,6 +1,6 @@
 import { useRef, useState, useMemo, useEffect, forwardRef, useImperativeHandle, memo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Text, useTexture, Float, PositionalAudio } from '@react-three/drei';
+import { Text, useTexture, Float, PositionalAudio, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { Observer } from 'gsap/all';
@@ -157,6 +157,27 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
             uniformsData.uPaintProgress.value = 1.0;
         }
     }, [showRoom, isWarmup, isTeleporting]);
+
+    // ESC closes the flipped-open card — the only built-in exit is clicking
+    // the card again, which nothing on screen tells you about
+    useEffect(() => {
+        // Tell DoorSection a card is on top so room-exit ESC doesn't fire alongside
+        window.dispatchEvent(new CustomEvent('galleryCardChange', { detail: selectedCard !== null }));
+        return () => window.dispatchEvent(new CustomEvent('galleryCardChange', { detail: false }));
+
+    }, [selectedCard]);
+
+    useEffect(() => {
+        if (selectedCard === null) return;
+        const handleKey = (e) => {
+            if (e.key !== 'Escape') return;
+            const idx = selectedCard;
+            setSelectedCard(null);
+            cardRefs.current[idx]?.closeCard();
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+    }, [selectedCard]);
 
     const handleCardClick = async (clickedIndex) => {
         if (globalIsAnimating || isTransitioning) return;
@@ -450,6 +471,14 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
 
     return (
         <group ref={groupRef}>
+            {/* Close hint while a project card is flipped open */}
+            {selectedCard !== null && (
+                <Html position={[0, 2.2, 0]} center style={{ pointerEvents: 'none' }}>
+                    <div className="inspect-hint" style={{ position: 'static', transform: 'none', whiteSpace: 'nowrap' }}>
+                        Click the card again or press <strong>ESC</strong> to close
+                    </div>
+                </Html>
+            )}
             {!isWarmup && (
                 <PositionalAudio
                     ref={audioRef}
