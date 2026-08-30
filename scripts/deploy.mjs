@@ -27,6 +27,10 @@ run('npm run build');
 fs.copyFileSync(`${DIST}/index.html`, `${DIST}/404.html`);
 console.log('✓ dist/404.html written (SPA deep-link fallback)');
 
+// 3. Skip Jekyll processing — static assets (textures, .webp) serve as-is
+fs.writeFileSync(`${DIST}/.nojekyll`, '');
+console.log('✓ .nojekyll written');
+
 // 3. Push dist to the gh-pages branch (fresh git dir every deploy)
 const gitDir = `${DIST}/.git`;
 if (fs.existsSync(gitDir)) fs.rmSync(gitDir, { recursive: true, force: true });
