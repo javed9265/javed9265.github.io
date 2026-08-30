@@ -229,7 +229,7 @@ const InfiniteSkyManager = ({ scrollProgressRef }) => {
                         scrollProgressRef={scrollProgressRef}
                     />
 
-                    {/* === AWARDS MILESTONE === */}
+                    {/* === CERTIFICATIONS MILESTONE === */}
                     <AwardsMilestone
                         z={-(cycleIndex * STORY_CYCLE_LENGTH + 55)}
                         scrollProgressRef={scrollProgressRef}
@@ -346,13 +346,13 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
             <Text
                 ref={titleRef}
                 position={[0, 5, 0.1]}
-                fontSize={0.8}
+                fontSize={0.62}
                 color="#1a1a1a"
                 anchorX="center"
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                TOMASZ SZMAJDA
+                JAVAID AHMAD SHEIKH
             </Text>
 
             {/* Subtitle - Brand (spreads right) */}
@@ -365,7 +365,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/CabinSketch-Regular.ttf"
             >
-                (ITOM)
+                (AI ENGINEER)
             </Text>
 
             {/* Avatar on cloud - floating + spreads up-left */}
@@ -390,7 +390,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 font="/fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
-                "Crafting digital experiences
+                "Building intelligent systems
             </Text>
 
             {/* Motto - Line 2 (spreads left) */}
@@ -404,117 +404,104 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 font="/fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
-                that push creative boundaries"
+                with LLM agents & clean code."
             </Text>
         </group>
     );
 };
 
 /**
- * MOCK DATA FOR AWARDS
+ * CERTIFICATIONS DATA (fallback when no CMS is configured)
+ * Three floating cards: GCP (left), AZURE (right), EDU (center)
+ * Each opens a certificate_grid overlay listing its items.
  */
-const AWARDS_DATA = {
-    featured: {
-        id: 'award-featured',
+const CERTIFICATIONS_DATA = {
+    gcp: {
+        id: 'cert-gcp',
         layout: 'certificate_grid',
-        title: 'Featured Projects Collection',
+        title: 'Google Cloud Certification',
         items: [
-            { label: 'Featured - Awwwards', date: 'May 2025', image: '/textures/about/FEATURED.webp', url: 'https://awwwards.com' },
-            { label: 'Featured - CSS Design Awards', date: 'June 2025', image: '/textures/about/FEATURED.webp', url: 'https://cssdesignawards.com' },
-            { label: 'Featured - The FWA', date: 'July 2025', image: '/textures/about/FEATURED.webp', url: 'https://thefwa.com' },
-            { label: 'Featured - Behance', date: 'August 2025', image: '/textures/about/FEATURED.webp', url: 'https://behance.net' },
+            { label: 'Google Cloud Professional Machine Learning Engineer', date: '', image: '/textures/about/cert_gcp.webp', url: null }
         ],
         platformConfig: {
-            label: 'HONOR',
+            label: 'CERTIFIED',
             color: '#1a1a1a',
-            icon: '⭐'
+            icon: '☁️'
         }
     },
-    sotd: {
-        id: 'award-sotd',
+    azure: {
+        id: 'cert-azure',
         layout: 'certificate_grid',
-        title: 'Site of the Day Awards',
+        title: 'Microsoft Azure Certification',
         items: [
-            { label: 'SOTD - GSAP', date: 'February 13, 2026', image: '/textures/about/SOTDAYYOUNGMULTIGSAP.webp', url: 'https://www.linkedin.com/posts/greensock_site-of-the-day-young-multi-this-immersive-activity-7427567524940017664-zU2n?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3TV6UBqXoaJXUN5-1s3ij6SQJwTRAcbCM' },
-            { label: 'SOTD - CSS Winner', date: 'January 24, 2026', image: '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp', url: 'https://www.csswinner.com/details/young-multi-official-experience/19045' },
-            { label: 'SOTD - Orpetron', date: 'January 29, 2026', image: '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp', url: 'https://orpetron.com/sites/young-multi/' },
-            { label: 'SOTD - Design Nominess', date: 'February 17, 2026', image: '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp', url: 'https://www.designnominees.com/sites/young-multi' }
+            { label: 'Microsoft Certified: Azure AI Engineer Associate', date: '', image: '/textures/about/cert_azure.webp', url: null }
         ],
         platformConfig: {
-            label: 'AWARD',
+            label: 'CERTIFIED',
             color: '#1a1a1a',
-            icon: '🏆'
+            icon: 'Azure'
         }
     },
-    sotm: {
-        id: 'award-sotm',
+    education: {
+        id: 'cert-education',
         layout: 'certificate_grid',
-        title: 'Site of the Month Awards',
-        items: [],
+        title: 'Education',
+        items: [
+            { label: 'Bachelor of Computer Applications (BCA) — Amity University, Noida', date: '2023 – 2026', image: '/textures/about/cert_bca.webp', url: null }
+        ],
         platformConfig: {
-            label: 'AWARD',
+            label: 'EDUCATION',
             color: '#1a1a1a',
-            icon: '📅'
-        }
-    },
-    other: {
-        id: 'award-other',
-        layout: 'certificate_grid',
-        title: 'Other Awards',
-        items: [],
-        platformConfig: {
-            label: 'PRESTIGE',
-            color: '#1a1a1a',
-            icon: '👑'
+            icon: '🎓'
         }
     }
 };
 
 /**
- * AWARDS Milestone - Floating Cards
- * SOTY (center), SOTD, SOTM, Featured (behind)
+ * CERTIFICATIONS Milestone - Floating Cards
+ * EDU/BCA (center), GCP (left), AZURE (right)
  */
 const AwardsMilestone = ({ z, scrollProgressRef }) => {
-    // Pobieranie danych nagród z Sanity (z fallbackiem)
+    // Pobieranie danych certyfikatów z Sanity (z fallbackiem)
     const sanityAwards = useAwards();
-    const awardsData = sanityAwards || AWARDS_DATA;
+    const awardsData = sanityAwards || CERTIFICATIONS_DATA;
 
     const { camera, viewport } = useThree();
     const isTouch = isTouchDevice();
     const { openOverlay } = useScene();
     const groupRef = useRef();
-    const sotyRef = useRef();
-    const sotdRef = useRef();
-    const sotmRef = useRef();
+    const eduRef = useRef();
+    const gcpRef = useRef();
+    const azureRef = useRef();
 
     // Card reveal refs (driven by button hover)
-    const sotdCardRevealRef = useRef();
-    const sotdCardPaintedRef = useRef();
-    const sotdHideDelayRef = useRef();
-    const sotmCardRevealRef = useRef();
-    const sotmCardPaintedRef = useRef();
-    const sotmHideDelayRef = useRef();
-    const sotyCardRevealRef = useRef();
-    const sotyCardPaintedRef = useRef();
-    const sotyHideDelayRef = useRef();
+    const gcpCardRevealRef = useRef();
+    const gcpCardPaintedRef = useRef();
+    const gcpHideDelayRef = useRef();
+    const azureCardRevealRef = useRef();
+    const azureCardPaintedRef = useRef();
+    const azureHideDelayRef = useRef();
+    const eduCardRevealRef = useRef();
+    const eduCardPaintedRef = useRef();
+    const eduHideDelayRef = useRef();
 
     // Load textures
-    const sotyTexture = useLoader(THREE.TextureLoader, '/textures/about/SOTY.webp');
-    const sotdTexture = useLoader(THREE.TextureLoader, '/textures/about/SOTD.webp');
-    const sotmTexture = useLoader(THREE.TextureLoader, '/textures/about/SOTM.webp');
-    const sotyPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/SOTY.webp' : '/textures/about/SOTY_painted.webp');
-    const sotdPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/SOTD.webp' : '/textures/about/SOTD_painted.webp');
-    const sotmPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/SOTM.webp' : '/textures/about/SOTM_painted.webp');
+    const eduTexture = useLoader(THREE.TextureLoader, '/textures/about/EDU.webp');
+    const gcpTexture = useLoader(THREE.TextureLoader, '/textures/about/GCP.webp');
+    const azureTexture = useLoader(THREE.TextureLoader, '/textures/about/AZURE.webp');
+    const eduPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/EDU.webp' : '/textures/about/EDU_painted.webp');
+    const gcpPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/GCP.webp' : '/textures/about/GCP_painted.webp');
+    const azurePaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/AZURE.webp' : '/textures/about/AZURE_painted.webp');
     const buttonTexture = useLoader(THREE.TextureLoader, '/textures/about/button.webp');
     const buttonPaintedTexture = useLoader(THREE.TextureLoader, isTouch ? '/textures/about/button.webp' : '/textures/about/button_painted.webp');
 
     // Color space fix
-    sotyTexture.colorSpace = THREE.SRGBColorSpace;
-    sotdTexture.colorSpace = THREE.SRGBColorSpace;
-    sotmTexture.colorSpace = THREE.SRGBColorSpace;
-    sotyPaintedTexture.colorSpace = THREE.SRGBColorSpace;
-    sotdPaintedTexture.colorSpace = THREE.SRGBColorSpace;
-    sotmPaintedTexture.colorSpace = THREE.SRGBColorSpace;
+    eduTexture.colorSpace = THREE.SRGBColorSpace;
+    gcpTexture.colorSpace = THREE.SRGBColorSpace;
+    azureTexture.colorSpace = THREE.SRGBColorSpace;
+    eduPaintedTexture.colorSpace = THREE.SRGBColorSpace;
+    gcpPaintedTexture.colorSpace = THREE.SRGBColorSpace;
+    azurePaintedTexture.colorSpace = THREE.SRGBColorSpace;
     buttonTexture.colorSpace = THREE.SRGBColorSpace;
     buttonPaintedTexture.colorSpace = THREE.SRGBColorSpace;
 
@@ -587,29 +574,29 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
             revealFactor = 1;
         }
 
-        const sotyStart = -80;
-        const sotyEnd = -20;
-        let sotyFactor = 0;
+        const eduStart = -80;
+        const eduEnd = -20;
+        let eduFactor = 0;
 
-        if (distanceZ > sotyStart && distanceZ < sotyEnd) {
-            sotyFactor = (distanceZ - sotyStart) / (sotyEnd - sotyStart);
-            sotyFactor = Math.min(1, Math.max(0, sotyFactor));
-            sotyFactor = 1 - Math.pow(1 - sotyFactor, 2);
-        } else if (distanceZ >= sotyEnd) {
-            sotyFactor = 1;
+        if (distanceZ > eduStart && distanceZ < eduEnd) {
+            eduFactor = (distanceZ - eduStart) / (eduEnd - eduStart);
+            eduFactor = Math.min(1, Math.max(0, eduFactor));
+            eduFactor = 1 - Math.pow(1 - eduFactor, 2);
+        } else if (distanceZ >= eduEnd) {
+            eduFactor = 1;
         }
 
         const spreadX = 5;
 
-        if (sotdRef.current) {
-            sotdRef.current.position.x = -revealFactor * spreadX;
+        if (gcpRef.current) {
+            gcpRef.current.position.x = -revealFactor * spreadX;
         }
-        if (sotmRef.current) {
-            sotmRef.current.position.x = revealFactor * spreadX;
+        if (azureRef.current) {
+            azureRef.current.position.x = revealFactor * spreadX;
         }
 
-        if (sotyRef.current) {
-            sotyRef.current.position.y = 0.5 + sotyFactor * 2.5;
+        if (eduRef.current) {
+            eduRef.current.position.y = 0.5 + eduFactor * 2.5;
         }
     });
 
@@ -624,16 +611,16 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                AWARDS
+                CERTIFIED
             </Text>
 
-            {/* === SOTD (behind SOTY, rendered second) === */}
-            <group ref={sotdRef} position={[0, 0.5, -0.5]}>
+            {/* === GCP (behind EDU, rendered second) === */}
+            <group ref={gcpRef} position={[0, 0.5, -0.5]}>
                 {/* Painted card (behind) - hidden until button hover */}
-                <mesh ref={sotdCardPaintedRef} position={[0, 0, -0.001]} visible={true}>
+                <mesh ref={gcpCardPaintedRef} position={[0, 0, -0.001]} visible={true}>
                     <planeGeometry args={[cardHeight * cardLegacyAspect, cardHeight]} />
                     <meshBasicMaterial color="#e0e0e0"
-                        map={sotdPaintedTexture}
+                        map={gcpPaintedTexture}
                         transparent
                         opacity={0}
                         side={THREE.DoubleSide}
@@ -644,8 +631,8 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <mesh>
                     <planeGeometry args={[cardHeight * cardLegacyAspect, cardHeight]} />
                     <revealBasicMaterial
-                        ref={sotdCardRevealRef}
-                        map={sotdTexture}
+                        ref={gcpCardRevealRef}
+                        map={gcpTexture}
                         transparent
                         side={THREE.DoubleSide}
                         uProgress={0.0}
@@ -655,14 +642,14 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <AwardButton
                     onClick={(e) => {
                         e.stopPropagation();
-                        openOverlay(awardsData.sotd);
+                        openOverlay(awardsData.gcp);
                     }}
                     texture={buttonTexture}
                     paintedTexture={buttonPaintedTexture}
                     width={buttonWidth}
                     height={buttonHeight}
                     position={[0, buttonY, 0.05]}
-                    onHoverChange={makeCardHoverHandler(sotdCardRevealRef, sotdCardPaintedRef, sotdHideDelayRef)}
+                    onHoverChange={makeCardHoverHandler(gcpCardRevealRef, gcpCardPaintedRef, gcpHideDelayRef)}
                 />
                 {/* AWARD LABEL */}
                 <Text
@@ -673,7 +660,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTD
+                    GCP
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -684,17 +671,17 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    {awardsData.sotd.items.length}
+                    {awardsData.gcp.items.length}
                 </Text>
             </group>
 
-            {/* === SOTM (behind SOTY, rendered third) === */}
-            <group ref={sotmRef} position={[0, 0.5, -0.2]}>
+            {/* === AZURE (behind EDU, rendered third) === */}
+            <group ref={azureRef} position={[0, 0.5, -0.2]}>
                 {/* Painted card (behind) - hidden until button hover */}
-                <mesh ref={sotmCardPaintedRef} position={[0, 0, -0.001]} visible={true}>
+                <mesh ref={azureCardPaintedRef} position={[0, 0, -0.001]} visible={true}>
                     <planeGeometry args={[cardHeight * cardLegacyAspect, cardHeight]} />
                     <meshBasicMaterial color="#e0e0e0"
-                        map={sotmPaintedTexture}
+                        map={azurePaintedTexture}
                         transparent
                         opacity={0}
                         side={THREE.DoubleSide}
@@ -705,8 +692,8 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <mesh>
                     <planeGeometry args={[cardHeight * cardLegacyAspect, cardHeight]} />
                     <revealBasicMaterial
-                        ref={sotmCardRevealRef}
-                        map={sotmTexture}
+                        ref={azureCardRevealRef}
+                        map={azureTexture}
                         transparent
                         side={THREE.DoubleSide}
                         uProgress={0.0}
@@ -716,14 +703,14 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <AwardButton
                     onClick={(e) => {
                         e.stopPropagation();
-                        openOverlay(awardsData.sotm);
+                        openOverlay(awardsData.azure);
                     }}
                     texture={buttonTexture}
                     paintedTexture={buttonPaintedTexture}
                     width={buttonWidth}
                     height={buttonHeight}
                     position={[0, buttonY, 0.05]}
-                    onHoverChange={makeCardHoverHandler(sotmCardRevealRef, sotmCardPaintedRef, sotmHideDelayRef)}
+                    onHoverChange={makeCardHoverHandler(azureCardRevealRef, azureCardPaintedRef, azureHideDelayRef)}
                 />
                 {/* AWARD LABEL */}
                 <Text
@@ -734,7 +721,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTM
+                    AZURE
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -745,17 +732,17 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    {awardsData.sotm.items.length}
+                    {awardsData.azure.items.length}
                 </Text>
             </group>
 
-            {/* === SOTY (front, center, rendered LAST = always on top) === */}
-            <group ref={sotyRef} position={[0, 0.5, 0]}>
+            {/* === EDU (front, center, rendered LAST = always on top) === */}
+            <group ref={eduRef} position={[0, 0.5, 0]}>
                 {/* Painted card (behind) - hidden until button hover */}
-                <mesh ref={sotyCardPaintedRef} position={[0, 0, -0.001]} visible={true}>
+                <mesh ref={eduCardPaintedRef} position={[0, 0, -0.001]} visible={true}>
                     <planeGeometry args={[cardHeight * cardLegacyAspect, cardHeight]} />
                     <meshBasicMaterial color="#e0e0e0"
-                        map={sotyPaintedTexture}
+                        map={eduPaintedTexture}
                         transparent
                         opacity={0}
                         side={THREE.DoubleSide}
@@ -766,8 +753,8 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <mesh>
                     <planeGeometry args={[cardHeight * cardLegacyAspect, cardHeight]} />
                     <revealBasicMaterial
-                        ref={sotyCardRevealRef}
-                        map={sotyTexture}
+                        ref={eduCardRevealRef}
+                        map={eduTexture}
                         transparent
                         side={THREE.DoubleSide}
                     />
@@ -776,14 +763,14 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 <AwardButton
                     onClick={(e) => {
                         e.stopPropagation();
-                        openOverlay(awardsData.other);
+                        openOverlay(awardsData.education);
                     }}
                     texture={buttonTexture}
                     paintedTexture={buttonPaintedTexture}
                     width={buttonWidth}
                     height={buttonHeight}
                     position={[0, buttonY, 0.05]}
-                    onHoverChange={makeCardHoverHandler(sotyCardRevealRef, sotyCardPaintedRef, sotyHideDelayRef)}
+                    onHoverChange={makeCardHoverHandler(eduCardRevealRef, eduCardPaintedRef, eduHideDelayRef)}
                 />
                 {/* AWARD LABEL */}
                 <Text
@@ -794,7 +781,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    OTHER
+                    BCA
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -805,7 +792,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    {awardsData.other.items.length}
+                    {awardsData.education.items.length}
                 </Text>
             </group>
         </group>
@@ -814,28 +801,28 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
 
 /**
  * JOURNEY Milestone - Floating Islands
- * UO Island (left) and Freelance Island (right) floating in clouds
+ * AMITY Island (left, education) and WORK Island (right, employers)
  */
 const JourneyMilestone = ({ z, scrollProgressRef }) => {
     const { camera, viewport } = useThree();
     const isTouch = isTouchDevice();
     const groupRef = useRef();
-    const uoRef = useRef();
-    const freelanceRef = useRef();
+    const amityRef = useRef();
+    const workRef = useRef();
 
     // Load textures
-    const uoTexture = useLoader(THREE.TextureLoader, '/textures/about/uowyspa.webp');
-    const freelanceTexture = useLoader(THREE.TextureLoader, '/textures/about/freelancewyspa.webp');
+    const amityTexture = useLoader(THREE.TextureLoader, '/textures/about/AMITY.webp');
+    const workTexture = useLoader(THREE.TextureLoader, '/textures/about/WORK.webp');
 
     // Texture settings
-    uoTexture.colorSpace = THREE.SRGBColorSpace;
-    freelanceTexture.colorSpace = THREE.SRGBColorSpace;
+    amityTexture.colorSpace = THREE.SRGBColorSpace;
+    workTexture.colorSpace = THREE.SRGBColorSpace;
 
     // Calculate aspect ratios to keep images 1:1 (not stretched)
     // LEGACY FIX: Use original dimensions (2816x1536)
     const islandLegacyAspect = 2816 / 1536;
-    const uoAspect = islandLegacyAspect;
-    const freelanceAspect = islandLegacyAspect;
+    const amityAspect = islandLegacyAspect;
+    const workAspect = islandLegacyAspect;
 
     // Base height for islands - width will adjust automatically
     const islandHeight = 4.5;
@@ -869,26 +856,26 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
         }
 
         // Floating animation (bobbing)
-        // UO Island (Left)
-        if (uoRef.current) {
-            // === EDYTUJ POZYCJE TUTAJ (UO) ===
+        // AMITY Island (Left)
+        if (amityRef.current) {
+            // === EDYTUJ POZYCJE TUTAJ (AMITY) ===
             const startY = -2;
             const endY = 1.5;
 
             const currentBaseY = startY + revealFactor * (endY - startY);
-            uoRef.current.position.y = currentBaseY + Math.sin(time * 0.5) * 0.2;
-            uoRef.current.rotation.z = Math.sin(time * 0.3) * 0.05;
+            amityRef.current.position.y = currentBaseY + Math.sin(time * 0.5) * 0.2;
+            amityRef.current.rotation.z = Math.sin(time * 0.3) * 0.05;
         }
 
-        // Freelance Island (Right)
-        if (freelanceRef.current) {
-            // === EDYTUJ POZYCJE TUTAJ (Freelance) ===
+        // WORK Island (Right)
+        if (workRef.current) {
+            // === EDYTUJ POZYCJE TUTAJ (WORK) ===
             const startY = -1;
             const endY = 2.5;
 
             const currentBaseY = startY + revealFactor * (endY - startY);
-            freelanceRef.current.position.y = currentBaseY + Math.sin(time * 0.4 + 2) * 0.25;
-            freelanceRef.current.rotation.z = Math.sin(time * 0.2 + 1) * -0.05;
+            workRef.current.position.y = currentBaseY + Math.sin(time * 0.4 + 2) * 0.25;
+            workRef.current.rotation.z = Math.sin(time * 0.2 + 1) * -0.05;
         }
     });
 
@@ -918,17 +905,17 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                 My path so far...
             </Text>
 
-            {/* === UO ISLAND (Left) === */}
-            <group ref={uoRef} position={[-3.5, -1, 0]}>
+            {/* === AMITY ISLAND (Left) === */}
+            <group ref={amityRef} position={[-3.5, -1, 0]}>
                 <mesh>
-                    <planeGeometry args={[islandHeight * uoAspect, islandHeight]} />
+                    <planeGeometry args={[islandHeight * amityAspect, islandHeight]} />
                     <meshBasicMaterial color="#e0e0e0"
-                        map={uoTexture}
+                        map={amityTexture}
                         transparent
                         side={THREE.DoubleSide}
                     />
                 </mesh>
-                {/* NAPIS NA WYSPIE (UO) - EDYTUJ TUTAJ */}
+                {/* NAPIS NA WYSPIE (AMITY) - EDYTUJ TUTAJ */}
                 <Text
                     position={[0.1, -0.85, 0.1]} // POZYCJA (X, Y, Z)
                     fontSize={0.4}           // WIELKOŚĆ
@@ -937,21 +924,21 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    2025-NOW
+                    2023-2026
                 </Text>
             </group>
 
-            {/* === FREELANCE ISLAND (Right) === */}
-            <group ref={freelanceRef} position={[3.5, -2, 0.5]}>
+            {/* === WORK ISLAND (Right) === */}
+            <group ref={workRef} position={[3.5, -2, 0.5]}>
                 <mesh>
-                    <planeGeometry args={[islandHeight * freelanceAspect, islandHeight]} />
+                    <planeGeometry args={[islandHeight * workAspect, islandHeight]} />
                     <meshBasicMaterial color="#e0e0e0"
-                        map={freelanceTexture}
+                        map={workTexture}
                         transparent
                         side={THREE.DoubleSide}
                     />
                 </mesh>
-                {/* NAPIS NA WYSPIE (Freelance) - EDYTUJ TUTAJ */}
+                {/* NAPIS NA WYSPIE (WORK) - EDYTUJ TUTAJ */}
                 <Text
                     position={[0, -0.65, 0.1]} // POZYCJA (X, Y, Z)
                     fontSize={0.5}           // WIELKOŚĆ
@@ -976,20 +963,20 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
 // === EDYTUJ WYSOKOŚĆ TUTAJ (zmień wartość 'y' dla każdego balona) ===
 const BALLOON_CONFIG = [
     // Large balloons (main skills) - front and center
-    { texture: '/textures/about/reactduzybalon.webp', paintedTexture: '/textures/about/reactduzybalon_painted.webp', label: 'React', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
-    { texture: '/textures/about/threejsduzybalon.webp', paintedTexture: '/textures/about/threejsduzybalon_painted.webp', label: 'Three.js', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
-    { texture: '/textures/about/GSAPduzybalon.webp', paintedTexture: '/textures/about/GSAPduzybalon_painted.webp', label: 'GSAP', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
+    { texture: '/textures/about/pythonduzybalon.webp', paintedTexture: '/textures/about/pythonduzybalon_painted.webp', label: 'Python', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
+    { texture: '/textures/about/langgraphduzybalon.webp', paintedTexture: '/textures/about/langgraphduzybalon_painted.webp', label: 'LangGraph', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
+    { texture: '/textures/about/fastapiduzybalon.webp', paintedTexture: '/textures/about/fastapiduzybalon_painted.webp', label: 'FastAPI', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
 
     // Medium balloons - scattered around
-    { texture: '/textures/about/JSSREDNIBALON.webp', paintedTexture: '/textures/about/JSSREDNIBALON_painted.webp', label: 'JavaScript', size: 'medium', x: -4, y: 1, z: -0.3, phase: 0.8 },
-    { texture: '/textures/about/csssrednibalon.webp', paintedTexture: '/textures/about/csssrednibalon_painted.webp', label: 'CSS', size: 'medium', x: 4, y: 1.5, z: -0.2, phase: 2.2 },
+    { texture: '/textures/about/reactduzybalon.webp', paintedTexture: '/textures/about/reactduzybalon_painted.webp', label: 'React', size: 'medium', x: -4, y: 1, z: -0.3, phase: 0.8 },
+    { texture: '/textures/about/azureduzybalon.webp', paintedTexture: '/textures/about/azureduzybalon_painted.webp', label: 'Azure AI', size: 'medium', x: 4, y: 1.5, z: -0.2, phase: 2.2 },
     { texture: '/textures/about/nextjssrednibalon.webp', paintedTexture: '/textures/about/nextjssrednibalon_painted.webp', label: 'Next.js', size: 'medium', x: 0, y: 0.5, z: -0.4, phase: 4 },
 
     // Small balloons - background accents
-    { texture: '/textures/about/htmlmalybalon.webp', paintedTexture: '/textures/about/htmlmalybalon_painted.webp', label: 'HTML', size: 'small', x: -5.5, y: 2.5, z: -0.8, phase: 1.2 },
-    { texture: '/textures/about/gitmalybalon.webp', paintedTexture: '/textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 },
-    { texture: '/textures/about/figmamalybalon.webp', paintedTexture: '/textures/about/figmamalybalon_painted.webp', label: 'Figma', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
-    { texture: '/textures/about/firebasemalybalon.webp', paintedTexture: '/textures/about/firebasemalybalon_painted.webp', label: 'Firebase', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
+    { texture: '/textures/about/JSSREDNIBALON.webp', paintedTexture: '/textures/about/JSSREDNIBALON_painted.webp', label: 'JavaScript', size: 'small', x: -5.5, y: 2.5, z: -0.8, phase: 1.2 },
+    { texture: '/textures/about/sqlsrednibalon.webp', paintedTexture: '/textures/about/sqlsrednibalon_painted.webp', label: 'SQL', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 },
+    { texture: '/textures/about/gitmalybalon.webp', paintedTexture: '/textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
+    { texture: '/textures/about/gcpduzybalon.webp', paintedTexture: '/textures/about/gcpduzybalon_painted.webp', label: 'Google Cloud', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
 ];
 
 // Size multipliers for balloon categories
@@ -1036,10 +1023,9 @@ const SkillBalloon = ({ config, revealFactorRef, spreadFactorRef, timeRef }) => 
     };
 
     // LEGACY FIX: Use original aspect ratios from BALLOON_CONFIG or hardcoded for categories
+    // All newly generated balloons use the default 631x1482 ratio.
     const legacyAspects = {
         'reactduzybalon.webp': 736 / 1447,
-        'threejsduzybalon.webp': 1141 / 1964,
-        'GSAPduzybalon.webp': 1.0, // GSAP balloon is square
         'default_small_medium': 631 / 1482 // Common ratio for others
     };
     

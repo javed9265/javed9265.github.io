@@ -147,15 +147,23 @@ const SmoothButton = ({ texture, onClick, position, size, text, fontPath }) => {
 };
 
 // Web3Forms API Key — loaded from environment variable so it's not exposed in the repo.
-// Set VITE_WEB3FORMS_KEY in .env (local dev) and in Cloudflare Pages dashboard (production).
+// Set VITE_WEB3FORMS_KEY in .env (local dev) and in the hosting dashboard (production).
+// Sign up for free with the target inbox (javidsheikh752@gmail.com) at https://web3forms.com.
+// Without a key (or from an unknown origin) the form gracefully falls back to a pre-filled mailto.
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
 
-// Only these domains are allowed to submit the form.
-// Anyone cloning the repo and running on localhost will be silently blocked.
+const CONTACT_EMAIL = 'javidsheikh752@gmail.com';
+
+// Builds a pre-filled mailto: fallback used when Web3Forms isn't configured.
+const buildMailtoFallback = (email, subject, message) =>
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\nFrom: ${email}`)}`;
+
+// Only these origins may submit through Web3Forms.
+// Everywhere else (e.g. localhost) the form falls back to the visitor's mail app.
 const ALLOWED_ORIGINS = [
-    'itomdev.com',
-    'www.itomdev.com',
-    'portfolio-itom.pages.dev',
+    'javed9265.github.io',
+    'localhost',
+    '127.0.0.1',
 ];
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -396,12 +404,18 @@ const MessagePaper = ({ position = [0, 0.05, 2], onSend }) => {
                 return;
             }
 
-            // --- 0c. Origin / Domain Lock ---
-            // Block submissions from cloned repos running on unauthorized domains
+            // --- 0c. Origin / Key fallback ---
+            // Without a Web3Forms key (or on an unknown origin) hand off to the visitor's mail app
+            if (!WEB3FORMS_KEY) {
+                window.location.href = buildMailtoFallback(email, subject, message);
+                setSubmitStatus('success');
+                setIsSubmitting(false);
+                return;
+            }
             const currentHost = window.location.hostname;
             const isAllowedOrigin = ALLOWED_ORIGINS.some(d => currentHost === d || currentHost.endsWith('.' + d));
             if (!isAllowedOrigin) {
-                // Silently fake success so attacker thinks it worked
+                window.location.href = buildMailtoFallback(email, subject, message);
                 setSubmitStatus('success');
                 setIsSubmitting(false);
                 return;

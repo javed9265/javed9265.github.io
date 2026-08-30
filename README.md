@@ -1,4 +1,4 @@
-# 🎨 ITom Dev | Interactive 3D WebGL Portfolio
+# 🤖 Javaid Ahmad Sheikh | AI & ML Engineer — Interactive 3D WebGL Portfolio
 
 <div align="center">
   <img src="https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react" alt="React" />
@@ -10,86 +10,66 @@
 
 <br/>
 
-Welcome to the open-source repository of **Tomasz "ITom" Szmajda's** interactive 3D Web Developer portfolio. This project pushes the limits of modern web technologies by blending spatial WebGL computing, complex React ecosystems, and highly optimized frontend engineering.
+An interactive 3D portfolio for **Javaid Ahmad Sheikh** (AI/ML engineer — Python · LangGraph · FastAPI). Instead of scrolling pages, you walk through a hand-drawn, infinite 3D corridor and enter rooms: a **Gallery** of projects, an **About sky** you fly through as a paper airplane, an **Experience & Certifications** monitor tower, and an ocean **Contact** room.
 
 > [!NOTE]
 > Ensure hardware acceleration is enabled in your browser settings to experience the smooth 60 FPS high-tier rendering of this application.
 
-## 🚀 Key Performance Architectures (2026 Standards)
+## 🚀 Quick Start
 
-This application is strictly optimized for cross-device operability, achieving zero lag spikes even on mobile processors through several bespoke architectural implementations:
-
-1. **Invisible Semantic SEO Fallback:** Bypasses WebGL canvas SEO limitations via strategic `sr-only-seo` indexing DOM injections, rendering fully visible semantic trees to native search-engine crawlers without mounting heavy bundles.
-2. **Asynchronous Shader Compilation:** Enforces `gl.compileAsync` during the Preloading phase inside a hidden `RoomWarmup` Suspense boundary. This allows Three.js to pre-compile complex materials asynchronously without blocking the main React update thread.
-3. **Baked Global Tinting & Lighing Extraction:** Replaced real-time WebGL shadow maps and infinite light rays with baked-in global textures (`apply_global_tint.js`), dropping the GPU compute overhead entirely while maintaining visual depth.
-4. **DOM Mutation Bypassing:** Critical animation properties (like SVG preloader states tracking 130+ concurrent HTTP texture requests) write directly to the `ref.current.style`, intentionally bypassing React’s `setState` render cycles to conserve CPU.
-5. **Adaptive Device Tiering:** Auto-detects `navigator.deviceMemory`, hardware concurrency, and viewport sizes to scale WebGL resolutions (`dpr`), antialiasing algorithms, and texture loading strictness on the fly.
-
----
-
-## 🏗️ 3D Scene Architecture
-
-```mermaid
-graph TD;
-    A[App.jsx] --> B[SceneProvider Context];
-    A --> C[canvas];
-    A --> D[2D DOM / SEO / HUD];
-    
-    C --> E[Experience.jsx];
-    E --> F[RoomWarmup Pre-compiler];
-    E --> G[Infinite Corridor Manager];
-    
-    G --> H[Gallery Room];
-    G --> I[Studio Room];
-    G --> J[Contact Room];
-    G --> K[About Room];
-    
-    H -.-> L{useTexture & useGLTF};
-    L -.-> M(GPU Memory);
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build
 ```
 
----
+Optional (contact form delivery): copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY`
+(free key from [web3forms.com](https://web3forms.com) using `javidsheikh752@gmail.com`).
+Without a key, the contact form falls back to opening the visitor's mail app.
 
-## 🛠️ Local Development Setup
+## 🚪 The Rooms
 
-To run this application natively on your local machine:
+| Room | What's inside | Content lives in |
+|---|---|---|
+| **Corridor** | "JAVAID" hero text, dodging sketch avatar | `src/components/canvas/corridor/HeroText.jsx` |
+| **Gallery** | Clothesline of flip-cards: AIVOA.AI, Asylen Ventures, Tollgate, 100-Hires, this portfolio | `FALLBACK_PROJECTS` in `GalleryRoom.jsx` |
+| **About** | Fly through the sky: name cloud, certifications, AMITY/WORK islands, skill balloons | `AboutRoom.jsx` + `InfiniteSkyManager.jsx` |
+| **Studio** | Monitor tower: BiigTech, HCLTech, GCP ML cert, Azure AI cert | `src/components/canvas/rooms/Studio/contentData.js` |
+| **Contact** | Barrel links: LinkedIn, GitHub, Resume (PDF), Phone, Email + message-in-a-bottle form | `ContactRoom.jsx` + `MessagePaper.jsx` |
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ITomPoland/portfolio-itom.git
-   cd portfolio-itom
-   ```
+All content is **hardcoded on purpose** — no CMS account required. Sanity CMS support is
+built in but disabled: set a real project id in `src/config/sanity.js` (and `seo-plugin.js`)
+to fetch content from a CMS instead of the fallback data.
 
-2. **Install dependencies:**
-   Make sure you are on Node.js v20+.
-   ```bash
-   npm install
-   ```
+## 🎨 Asset Pipeline
 
-3. **Start the local Dev Server:**
-   ```bash
-   npm run dev
-   ```
+Hand-drawn style textures (tech logos, skill balloons, journey islands, certificate cards,
+monitor screens, project cover cards) are generated as SVG → WebP with sharp:
 
-> [!IMPORTANT]
-> Since this project heavily utilizes `vite-plugin-compression` and hundreds of high-res textures, your initial local load might take a few seconds as the dev-server buffers asset delivery. For performance testing, always run `npm run build && npm run preview`.
+```bash
+node scripts/generate_assets.mjs           # all generated textures
+node scripts/build_screenshot_cards.mjs    # project cards from real screenshots (tmp/screens/)
+```
 
-## 🤝 Contributing & Feedback
+Project card art for AIVOA.AI / Asylen Ventures / this site is a pencil-sketch conversion of
+real screenshots; Tollgate and 100-Hires use generated sketch covers.
 
-All PRs improving the shader physics, 3D math logic, or component memoization runtimes are welcome. Please refer to our new `.github` Issue and Pull Request templates when submitting!
+## 🚀 Key Performance Architectures
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingRoom`)
-
-
-## License
-
-The code in this repository is licensed under the [MIT License](LICENSE). 
-**Note:** All personal assets, 3D textures, images, and copywriting are copyright of Tomasz Szmajda and may not be reused or reproduced without explicit permission.
-3. Commit your Changes (`git commit -m 'feat: Added realistic liquid simulation to Contact Room'`)
-4. Push to the Branch (`git push origin feature/AmazingRoom`)
-5. Open a Pull Request
+1. **Invisible Semantic SEO Fallback:** bypasses WebGL canvas SEO limitations via `sr-only-seo` indexing DOM injections, rendering fully visible semantic trees to search-engine crawlers without mounting heavy bundles.
+2. **Asynchronous Shader Compilation:** `gl.compileAsync` during the preloading phase inside a hidden `RoomWarmup` Suspense boundary pre-compiles complex materials without blocking the main React update thread.
+3. **Baked Global Tinting & Lighting:** real-time WebGL shadow maps replaced with baked-in global textures, dropping GPU compute overhead while maintaining visual depth.
+4. **DOM Mutation Bypassing:** critical animation properties write directly to `ref.current.style`, bypassing React `setState` render cycles to conserve CPU.
+5. **Adaptive Device Tiering:** auto-detects `navigator.deviceMemory`, hardware concurrency, and viewport sizes to scale WebGL resolution (`dpr`), antialiasing, and texture loading strictness on the fly.
 
 ---
 
-*Designed and Developed by [Tomasz Szmajda (ITom Dev)](https://itomdev.com).*
+## 📬 Contact
+
+- GitHub: [github.com/javed9265](https://github.com/javed9265)
+- LinkedIn: [javaid-sheikh-833838356](https://www.linkedin.com/in/javaid-sheikh-833838356/)
+- Email: [javidsheikh752@gmail.com](mailto:javidsheikh752@gmail.com)
+
+## 📄 License
+
+Original code © Tomasz "ITom" Szmajda (see LICENSE). Content and branding © Javaid Ahmad Sheikh.

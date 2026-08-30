@@ -2,10 +2,13 @@ import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 
 export const sanityClient = createClient({
-    projectId: 'kv5wjjmj', // Zostanie uzupełnione po utworzeniu projektu w Sanity
+    // Placeholder keeps isSanityConfigured === false (see useSanityData.js),
+    // so every room renders its hardcoded content below instead of fetching a CMS.
+    // To enable a CMS later: create a project at sanity.io and put its ID here.
+    projectId: 'your-project-id',
     dataset: 'production',
-    useCdn: true, // `false` dla środowiska dev, `true` dla produkcji żeby było szybciej
-    apiVersion: '2024-03-01', // aktualna data API
+    useCdn: true,
+    apiVersion: '2024-03-01',
 });
 
 const builder = createImageUrlBuilder(sanityClient);

@@ -94,8 +94,6 @@ export const CORRIDOR_TEXTURES = [
 
 // Standard HTML Image assets (preloaded via new Image() in App.jsx)
 export const IMAGE_ASSETS = [
-    '/images/avatar-thinking.webp',
-    '/images/avatar-hero.webp',
     '/images/ink-splash.webp',
     '/images/map.webp',
     '/images/map_about_painted.webp',
@@ -137,24 +135,30 @@ export const GALLERY_TEXTURES_BASE = [
 
 export const GALLERY_TEXTURES_VERSIONED = [
     // Project cards
-    'monetuneprzod',
-    'timberkittyprzod',
-    'youngmultiprzod',
-    'bioprzod',
+    'aivoa',
+    'asylen',
+    'tollgate',
+    'hires',
+    'portfolio',
     // Card back
     'tylkartki',
     'przyciskdotylukartki',
     // Tech stack logos
-    'csslogo',
-    'elementorlogo',
-    'firebaselogo',
-    'htmllogo',
-    'jslogo',
-    'netlifylogo',
-    'phplogo',
+    'pythonlogo',
+    'fastapilogo',
+    'langgraphlogo',
     'reactlogo',
-    'tailwindlogo',
-    'wordpresslogo',
+    'nextjslogo',
+    'typescriptlogo',
+    'expresslogo',
+    'mongodblogo',
+    'sqlitelogo',
+    'razorpaylogo',
+    'gitlogo',
+    'markdownlogo',
+    'threelogo',
+    'gsaplogo',
+    'vitelogo',
 ];
 
 export const GALLERY_TEXTURES = [
@@ -181,46 +185,45 @@ export const CONTACT_TEXTURES = [
 export const ABOUT_TEXTURES = [
     // Avatar
     '/textures/about/awatarnachmurce.webp',
-    // Awards
-    '/textures/about/SOTY.webp',
-    '/textures/about/SOTY_painted.webp',
-    '/textures/about/SOTD.webp',
-    '/textures/about/SOTD_painted.webp',
-    '/textures/about/SOTM.webp',
-    '/textures/about/SOTM_painted.webp',
+    // Certification cards
+    '/textures/about/GCP.webp',
+    '/textures/about/GCP_painted.webp',
+    '/textures/about/AZURE.webp',
+    '/textures/about/AZURE_painted.webp',
+    '/textures/about/EDU.webp',
+    '/textures/about/EDU_painted.webp',
     '/textures/about/button.webp',
     '/textures/about/button_painted.webp',
-    // Award images (for overlay)
-    '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp',
-    '/textures/about/SOTDAYYOUNGMULTIGSAP.webp',
-    '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp',
-    '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp',
+    // Certificate images (for overlay)
+    '/textures/about/cert_gcp.webp',
+    '/textures/about/cert_azure.webp',
+    '/textures/about/cert_bca.webp',
     // Journey islands
-    '/textures/about/uowyspa.webp',
-    '/textures/about/freelancewyspa.webp',
+    '/textures/about/AMITY.webp',
+    '/textures/about/WORK.webp',
     // Skill balloons - large
+    '/textures/about/pythonduzybalon.webp',
+    '/textures/about/pythonduzybalon_painted.webp',
+    '/textures/about/langgraphduzybalon.webp',
+    '/textures/about/langgraphduzybalon_painted.webp',
+    '/textures/about/fastapiduzybalon.webp',
+    '/textures/about/fastapiduzybalon_painted.webp',
+    // Skill balloons - medium
     '/textures/about/reactduzybalon.webp',
     '/textures/about/reactduzybalon_painted.webp',
-    '/textures/about/threejsduzybalon.webp',
-    '/textures/about/threejsduzybalon_painted.webp',
-    '/textures/about/GSAPduzybalon.webp',
-    '/textures/about/GSAPduzybalon_painted.webp',
-    // Skill balloons - medium
-    '/textures/about/JSSREDNIBALON.webp',
-    '/textures/about/JSSREDNIBALON_painted.webp',
-    '/textures/about/csssrednibalon.webp',
-    '/textures/about/csssrednibalon_painted.webp',
+    '/textures/about/azureduzybalon.webp',
+    '/textures/about/azureduzybalon_painted.webp',
     '/textures/about/nextjssrednibalon.webp',
     '/textures/about/nextjssrednibalon_painted.webp',
     // Skill balloons - small
-    '/textures/about/htmlmalybalon.webp',
-    '/textures/about/htmlmalybalon_painted.webp',
+    '/textures/about/JSSREDNIBALON.webp',
+    '/textures/about/JSSREDNIBALON_painted.webp',
+    '/textures/about/sqlsrednibalon.webp',
+    '/textures/about/sqlsrednibalon_painted.webp',
     '/textures/about/gitmalybalon.webp',
     '/textures/about/gitmalybalon_painted.webp',
-    '/textures/about/figmamalybalon.webp',
-    '/textures/about/figmamalybalon_painted.webp',
-    '/textures/about/firebasemalybalon.webp',
-    '/textures/about/firebasemalybalon_painted.webp',
+    '/textures/about/gcpduzybalon.webp',
+    '/textures/about/gcpduzybalon_painted.webp',
     // Clouds
     '/textures/clouds/1131c3eb-dfae-423f-924b-ff39d8ccd6dc.webp',
     '/textures/clouds/254b8ec8-d6f7-4275-956f-7bab65b2ce2d.webp',
@@ -265,15 +268,15 @@ export const STUDIO_TEXTURES = [
     '/textures/studio/phone_back_painted.webp',
     '/textures/studio/phone_side.webp',
     '/textures/studio/phone_side_painted.webp',
-    // Custom content front textures
-    '/textures/studio/monitorfront_postnafbdoublewinner.webp',
-    '/textures/studio/monitorfront_postnafbdoublewinner_painted.webp',
-    '/textures/studio/phonefront_followmeontiktok.webp',
-    '/textures/studio/phonefront_followmeontiktok_painted.webp',
-    '/textures/studio/tvfront_filmikedytowaniezdjec.webp',
-    '/textures/studio/tvfront_filmikedytowaniezdjec_painted.webp',
-    '/textures/studio/tvfront_filmikprojektdlamultiego.webp',
-    '/textures/studio/tvfront_filmikprojektdlamultiego_painted.webp',
+    // Custom content front textures (experience & certifications)
+    '/textures/studio/screen_biigtech.webp',
+    '/textures/studio/screen_biigtech_painted.webp',
+    '/textures/studio/screen_hcltech.webp',
+    '/textures/studio/screen_hcltech_painted.webp',
+    '/textures/studio/screen_gcp.webp',
+    '/textures/studio/screen_gcp_painted.webp',
+    '/textures/studio/screen_azure.webp',
+    '/textures/studio/screen_azure_painted.webp',
 ];
 
 // ============================================
@@ -305,35 +308,15 @@ export const PRELOAD_LOADER = [
  * @returns {string[]} The filtered list
  */
 export const filterTexturesByDevice = (list, usePainted) => {
-    // 1. Identify all paths that have a _painted version available
-    const paintedVersions = new Set(list.filter(p => p.includes('_painted.webp')));
-    
-    // Also include the special css3logo case
-    const hasCss3Painted = list.some(p => p.includes('css3logo_painted.webp'));
-    
     return list.filter(path => {
         const isPainted = path.includes('_painted.webp');
-        const isCss3 = path.includes('css3logo_painted.webp');
-        
-        // Find the "standard" version for this path if it's a painted one
-        let standardVersion = null;
-        if (isPainted) {
-            standardVersion = path.replace('_painted.webp', '.webp');
-        } else if (isCss3) {
-            standardVersion = path.replace('css3logo_painted.webp', 'csslogo.webp');
-        } else {
-            // Check if this standard path HAS a painted version in the list
-            const pVersion = path.replace('.webp', '_painted.webp');
-            const css3Version = path.replace('csslogo.webp', 'css3logo_painted.webp');
-            if (list.includes(pVersion) || (path.includes('csslogo.webp') && hasCss3Painted)) {
-                // Return true to keep the standard version! Both desktop and mobile need it.
-                return true; 
-            }
-            // If it doesn't have a painted version, it's a static texture (always keep)
+
+        if (!isPainted) {
+            // Standard versions are always needed (they are the fallback/base layer)
             return true;
         }
 
-        // It's a painted version
+        // Painted versions only on hover-capable (desktop) devices
         return usePainted;
     });
 };

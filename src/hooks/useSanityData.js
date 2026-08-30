@@ -6,7 +6,7 @@ import { TextureLoader } from 'three';
 
 // Flaga bezpieczeństwa: Jeśli użytkownik nie wpisał jeszcze Project ID, 
 // hooki zwrócą null, co pozwoli na załadowanie danych hardcodowanych (fallback).
-export const isSanityConfigured = sanityClient.config().projectId !== 'YOUR_PROJECT_ID';
+export const isSanityConfigured = sanityClient.config().projectId !== 'your-project-id';
 
 // Globalny cache dla danych z Sanity
 const cache = {
@@ -136,26 +136,26 @@ export function loadSanityData() {
                 });
 
                 cache.awards = {
-                    sotd: {
-                        id: 'award-sotd',
+                    gcp: {
+                        id: 'cert-gcp',
                         layout: 'certificate_grid',
-                        title: 'Site of the Day Awards',
-                        items: mapItems(awardsData.filter(a => a.category === 'sotd')),
-                        platformConfig: { label: 'ACHIEVEMENT', color: '#1a1a1a', icon: '🏆' }
+                        title: 'Google Cloud Certification',
+                        items: mapItems(awardsData.filter(a => a.category === 'gcp')),
+                        platformConfig: { label: 'CERTIFIED', color: '#1a1a1a', icon: '☁️' }
                     },
-                    sotm: {
-                        id: 'award-sotm',
+                    azure: {
+                        id: 'cert-azure',
                         layout: 'certificate_grid',
-                        title: 'Site of the Month Awards',
-                        items: mapItems(awardsData.filter(a => a.category === 'sotm')),
-                        platformConfig: { label: 'AWARD', color: '#1a1a1a', icon: '📅' }
+                        title: 'Microsoft Azure Certification',
+                        items: mapItems(awardsData.filter(a => a.category === 'azure')),
+                        platformConfig: { label: 'CERTIFIED', color: '#1a1a1a', icon: 'Azure' }
                     },
-                    other: {
-                        id: 'award-other',
+                    education: {
+                        id: 'cert-education',
                         layout: 'certificate_grid',
-                        title: 'Other Awards',
-                        items: mapItems(awardsData.filter(a => a.category === 'other')),
-                        platformConfig: { label: 'PRESTIGE', color: '#1a1a1a', icon: '👑' }
+                        title: 'Education',
+                        items: mapItems(awardsData.filter(a => a.category === 'education')),
+                        platformConfig: { label: 'EDUCATION', color: '#1a1a1a', icon: '🎓' }
                     }
                 };
             }
@@ -194,7 +194,7 @@ export function loadSanityData() {
 
             // 3. Nagrody (certyfikaty w oknach 2D) - preload w przeglądarce
             if (cache.awards) {
-                ['sotd', 'sotm', 'other'].forEach(category => {
+                ['gcp', 'azure', 'education'].forEach(category => {
                     cache.awards[category].items.forEach(item => {
                         if (item.image) {
                             preloadBrowserImage(item.image);

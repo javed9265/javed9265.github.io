@@ -36,40 +36,49 @@ export const GALLERY_INTERACTION_AUDIO_SETTINGS = {
 // Define the unique projects and their textures
 const FALLBACK_PROJECTS = [
     {
-        id: 'monetune',
-        title: 'MONETUNE',
-        front: '/textures/gallery/monetuneprzod.webp',
-        painted: '/textures/gallery/monetuneprzod_painted.webp',
-        url: 'https://monetune.pl',
-        description: 'MoneTune is a step-by-step blueprint that teaches beginners how to generate passive income using AI-created music. Without any musical skills, you will learn how to easily produce professional tracks, publish them on platforms like Spotify, and monetize your digital assets.',
-        techStack: ['/textures/gallery/wordpresslogo.webp', '/textures/gallery/elementorlogo.webp', '/textures/gallery/phplogo.webp', '/textures/gallery/csslogo.webp']
+        id: 'aivoa',
+        title: 'AIVOA.AI',
+        front: '/textures/gallery/aivoa.webp',
+        painted: '/textures/gallery/aivoa_painted.webp',
+        url: 'https://github.com/javed9265',
+        description: 'End-to-end LLM agent application that reads pharmaceutical complaint emails and PDFs, extracts QMS entities with a multi-node LangGraph workflow, and auto-fills structured forms — with AI-generated root-cause and CAPA recommendations, duplicate detection, and a React dashboard.',
+        techStack: ['/textures/gallery/pythonlogo.webp', '/textures/gallery/fastapilogo.webp', '/textures/gallery/langgraphlogo.webp', '/textures/gallery/reactlogo.webp']
     },
     {
-        id: 'timber',
-        title: 'TIMBERKITTY',
-        front: '/textures/gallery/timberkittyprzod.webp',
-        painted: '/textures/gallery/timberkittyprzod_painted.webp',
-        url: 'https://timberkitty.netlify.app',
-        description: 'TimberKitty is an addictive, free-to-play browser arcade game built in pure JavaScript. Players control a lumberjack cat to chop wood, save birds, complete daily missions, and compete on global leaderboards.',
-        techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp', '/textures/gallery/firebaselogo.webp']
+        id: 'asylen',
+        title: 'ASYLEN VENTURES',
+        front: '/textures/gallery/asylen.webp',
+        painted: '/textures/gallery/asylen_painted.webp',
+        url: 'https://github.com/javed9265',
+        description: 'Full-stack real-estate business platform with property listings, immersive project pages, inquiry capture and a secure admin dashboard — owning the complete lifecycle from UI design through REST API, authentication and deployment.',
+        techStack: ['/textures/gallery/nextjslogo.webp', '/textures/gallery/typescriptlogo.webp', '/textures/gallery/expresslogo.webp', '/textures/gallery/mongodblogo.webp']
     },
     {
-        id: 'young',
-        title: 'YOUNG MULTI',
-        front: '/textures/gallery/youngmultiprzod.webp',
-        painted: '/textures/gallery/youngmultiprzod_painted.webp',
-        url: 'https://young-multi-strona.netlify.app',
-        description: 'A sleek, modern concept website dedicated to the Polish rapper and creator Young Multi. It serves as a promotional landing page designed to highlight his personal brand, music, and online presence.',
-        techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/netlifylogo.webp']
+        id: 'tollgate',
+        title: 'TOLLGATE',
+        front: '/textures/gallery/tollgate.webp',
+        painted: '/textures/gallery/tollgate_painted.webp',
+        url: 'https://github.com/javed9265',
+        description: 'Security-first agentic commerce platform: an AI buyer discovers products and pays through Razorpay under deterministic spending policies, cryptographically verifiable AP2 mandates, cart-bound authorization, an idempotent payment state machine and a hash-chained audit ledger — covered by 619+ automated tests.',
+        techStack: ['/textures/gallery/pythonlogo.webp', '/textures/gallery/fastapilogo.webp', '/textures/gallery/sqlitelogo.webp', '/textures/gallery/razorpaylogo.webp']
     },
     {
-        id: 'bio',
-        title: 'BIO',
-        front: '/textures/gallery/bioprzod.webp',
-        painted: '/textures/gallery/bioprzod_painted.webp',
-        url: 'https://tomkingbio.netlify.app',
-        description: 'A fast, modern personal bio page serving as a central hub for my digital footprint. It showcases my latest coding projects, web development services, YouTube videos, and recommended music artists.',
-        techStack: ['/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp', '/textures/gallery/jslogo.webp', '/textures/gallery/netlifylogo.webp']
+        id: 'hires',
+        title: '100-HIRES',
+        front: '/textures/gallery/hires.webp',
+        painted: '/textures/gallery/hires_painted.webp',
+        url: 'https://github.com/javed9265',
+        description: 'Evidence-gated B2B SaaS outreach playbook: a 3,000+ word cited operating procedure built from 18 primary sources with 140+ inline citations, a claim-evidence matrix and an evidence-expiry ledger, enforced by a Python validation script.',
+        techStack: ['/textures/gallery/pythonlogo.webp', '/textures/gallery/gitlogo.webp', '/textures/gallery/markdownlogo.webp']
+    },
+    {
+        id: 'portfolio',
+        title: 'THIS PORTFOLIO',
+        front: '/textures/gallery/portfolio.webp',
+        painted: '/textures/gallery/portfolio_painted.webp',
+        url: 'https://github.com/javed9265',
+        description: 'The site you are standing in: an interactive 3D corridor with four explorable rooms, hand-drawn textures, custom paint-reveal shaders and adaptive performance tiering — built with React Three Fiber, GSAP and Vite.',
+        techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/threelogo.webp', '/textures/gallery/gsaplogo.webp', '/textures/gallery/vitelogo.webp']
     },
 ];
 
@@ -235,15 +244,12 @@ const GalleryRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
     // We use the same conditional logic: painted on desktop, regular on touch
     const allLogos = useMemo(() => {
         const names = [
-            'csslogo', 'elementorlogo', 'firebaselogo', 'htmllogo',
-            'jslogo', 'netlifylogo', 'phplogo', 'reactlogo',
-            'tailwindlogo', 'wordpresslogo'
+            'pythonlogo', 'fastapilogo', 'langgraphlogo', 'reactlogo',
+            'nextjslogo', 'typescriptlogo', 'expresslogo', 'mongodblogo',
+            'sqlitelogo', 'razorpaylogo', 'gitlogo', 'markdownlogo',
+            'threelogo', 'gsaplogo', 'vitelogo'
         ];
-        return names.map(name => {
-            if (!canHover) return `/textures/gallery/${name}.webp`;
-            if (name === 'csslogo') return `/textures/gallery/css3logo_painted.webp`;
-            return `/textures/gallery/${name}_painted.webp`;
-        });
+        return names.map(name => `/textures/gallery/${name}_painted.webp`);
     }, [canHover]);
     
     useTexture(allLogos);
@@ -1169,26 +1175,26 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                         anchorY="middle"
                         fillOpacity={0} // Start hidden
                     >
-                        OPEN PROJECT
+                        {project.url ? 'OPEN PROJECT' : 'COMING SOON'}
                     </Text>
 
                     {/* Warstwa 3: Niewidoczny hit-area pokrywający cały przycisk - łapie WSZYSTKIE eventy */}
                     <mesh
                         position={[0, 0, 0.02]}
                         onClick={(e) => {
-                            if (isSelected && !isTransitioning) {
+                            if (project.url && isSelected && !isTransitioning) {
                                 e.stopPropagation();
                                 window.open(project.url, '_blank');
                             }
                         }}
                         onPointerEnter={(e) => {
-                            if (isSelected && !isTransitioning) {
+                            if (project.url && isSelected && !isTransitioning) {
                                 e.stopPropagation();
                                 setBtnHovered(true);
                             }
                         }}
                         onPointerLeave={(e) => {
-                            if (isSelected && !isTransitioning) {
+                            if (project.url && isSelected && !isTransitioning) {
                                 e.stopPropagation();
                             }
                             setBtnHovered(false);

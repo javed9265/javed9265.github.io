@@ -26,11 +26,11 @@ const ScreenReaderOverlay = () => {
 
             {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>ITom — Creative Developer Portfolio</h1>
+                <h1>Javaid Ahmad Sheikh — AI &amp; ML Engineer Portfolio</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
-                    <p>Welcome to ITom's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
+                    <p>Welcome to Javaid's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
                 )}
 
                 {hasEntered && !isInRoom && (
@@ -39,7 +39,7 @@ const ScreenReaderOverlay = () => {
                         <ul>
                             <li>
                                 <button onClick={() => teleportTo('about')} type="button">
-                                    About — My story, skills, and journey
+                                    About — My story, certifications, and journey
                                 </button>
                             </li>
                             <li>
@@ -54,7 +54,7 @@ const ScreenReaderOverlay = () => {
                             </li>
                             <li>
                                 <button onClick={() => teleportTo('studio')} type="button">
-                                    The Studio — Technologies and experience
+                                    Experience — My jobs and certifications
                                 </button>
                             </li>
                         </ul>
@@ -77,20 +77,20 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'about' && (
                             <div aria-label="About room content">
                                 <h3>About Me</h3>
-                                <p>This room contains my personal story, awards, journey milestones, and technology skills displayed as interactive balloons.</p>
-                                
+                                <p>This room contains my personal story, certifications, journey milestones, and technology skills displayed as interactive balloons.</p>
+
                                 {awards && (
                                     <section>
-                                        <h4>My Awards</h4>
+                                        <h4>My Certifications &amp; Education</h4>
                                         <ul>
-                                            {awards.sotd && awards.sotd.items && awards.sotd.items.map((a, i) => (
-                                                <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
+                                            {awards.gcp && awards.gcp.items && awards.gcp.items.map((a, i) => (
+                                                <li key={i}>{a.label} {a.url && <a href={a.url}>View</a>}</li>
                                             ))}
-                                            {awards.sotm && awards.sotm.items && awards.sotm.items.map((a, i) => (
-                                                <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
+                                            {awards.azure && awards.azure.items && awards.azure.items.map((a, i) => (
+                                                <li key={i}>{a.label} {a.url && <a href={a.url}>View</a>}</li>
                                             ))}
-                                            {awards.other && awards.other.items && awards.other.items.map((a, i) => (
-                                                <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
+                                            {awards.education && awards.education.items && awards.education.items.map((a, i) => (
+                                                <li key={i}>{a.label} {a.url && <a href={a.url}>View</a>}</li>
                                             ))}
                                         </ul>
                                     </section>
@@ -123,8 +123,8 @@ const ScreenReaderOverlay = () => {
                         )}
                         {currentRoom === 'studio' && (
                             <div aria-label="Studio room content">
-                                <h3>The Studio</h3>
-                                <p>Explore my experience and skills on rotating monitors. Click a monitor to read detailed information about my work.</p>
+                                <h3>Experience &amp; Certifications</h3>
+                                <p>Explore my work experience and certifications on rotating monitors. Click a monitor to read detailed information about my work.</p>
 
                                 {studio && studio.length > 0 && (
                                     <ul>
